@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Lunar Crater Detector</title>
+
+<style>
+
+body{
+background:#0b0f2a;
+color:white;
+font-family:Arial;
+text-align:center;
+padding:40px;
+}
+
+.container{
+background:#141b4d;
+padding:30px;
+border-radius:10px;
+width:600px;
+margin:auto;
+}
+
+button{
+padding:10px 20px;
+font-size:16px;
+background:#4e6ef2;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+img{
+margin-top:20px;
+max-width:100%;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌕 AI Lunar Crater Detector</h1>
+
+<form method="POST" enctype="multipart/form-data">
+<input type="file" name="image" required>
+<br><br>
+<button type="submit">Detect Craters</button>
+</form>
+
+{% if uploaded %}
+
+<h2>Detected Craters: {{ crater_count }}</h2>
+
+<img src="{{ result_image }}">
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
